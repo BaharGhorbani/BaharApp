@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Viral Titer Calculator | Lentiviral Vectors</title>
+  
+
+  <!-- Bootstrap 5 CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Soft custom colors -->
+  <style>
+    :root {
+      --soft-blue: #3b82f6;
+      --soft-indigo: #6366f1;
+      --soft-cyan: #06b6d4;
+    }
+    body {
+      background-color: #f8fafc;
+      color: #1e293b;
+    }
+    .hero-section {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    }
+    .card {
+      border: none;
+      border-radius: 1rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      background: #ffffff;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(59, 130, 246, 0.12);
+    }
+    .navbar {
+      backdrop-filter: blur(10px);
+      background-color: rgba(255, 255, 255, 0.92) !important;
+    }
+    .badge-soft {
+      background-color: #dbeafe;
+      color: #1e40af;
+    }
+
+    /* New step cards */
+    .step-card {
+      border: 2px solid #e0e7ff;
+      border-radius: 1rem;
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      height: 100%;
+    }
+    .step-card:hover {
+      border-color: #3b82f6;
+      background: #eff6ff;
+      transform: translateY(-5px);
+      box-shadow: 0 12px 20px rgba(59, 130, 246, 0.15);
+    }
+    .step-number {
+      width: 42px;
+      height: 42px;
+      background: #3b82f6;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    .step-card.active {
+      border-color: #1e40af;
+      background: #dbeafe;
+    }
+
+    .table-container {
+      max-height: 340px;
+      overflow-y: auto;
+    }
+
+    .answer-box {
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      border: 2px solid #10b981;
+      border-radius: 1rem;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+      color: #f0f9ff;
+    }
+    footer a {
+      color: #bae6fd;
+      text-decoration: none;
+    }
+    footer a:hover {
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY NAVBAR ==================== -->
+  <nav class="navbar navbar-expand-lg navbar-light sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" style="color:#1e40af;" href="#">
+        Viral Titer Calculator
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNav">
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title">Menu</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+          <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+            <li class="nav-item"><a class="nav-link" href="#procedure">Procedure</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="hero-section py-5">
+    <div class="container py-5 text-center">
+      <span class="badge rounded-pill badge-soft mb-3 px-3 py-2">Lentiviral Vectors</span>
+      <h1 class="display-4 fw-bold mb-4" style="color:#1e40af;">Virus Physical Titer Calculator</h1>
+      <p class="lead text-muted mb-4">
+        Step-by-step calculation of viral physical titer (IFU) from p24 ELISA results
+        for CAR T Cell production
+      </p>
+
+      <button type="button" class="btn btn-primary btn-lg rounded-pill px-4 shadow-sm" data-bs-toggle="modal" data-bs-target="#summaryModal">
+        Learn About Lentiviral Vectors &amp; CAR T Cells
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== P24 & TITER SECTION ==================== -->
+  <section class="py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold" style="color:#1e40af;">What is p24 and Viral Titer?</h2>
+        <p class="text-muted">Key parameters in lentiviral vector production for CAR T cells</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-4">
+              <div class="fs-1 mb-3">📊</div>
+              <h5 class="card-title">p24 ELISA</h5>
+              <p class="card-text text-muted">
+                Measures the amount of p24 protein (capsid protein) in the viral sample. 
+                It is a common quality-control method for lentiviral vectors.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm border-start border-4" style="border-color:#3b82f6 !important;">
+            <div class="card-body p-4">
+              <h5 class="card-title">Viral Physical Titer (IFU)</h5>
+              <p class="card-text text-muted">
+                Infectious Units per milliliter. 
+                This is the number of functional viral particles capable of infecting cells.
+              </p>
+              <div class="mt-3">
+                <span class="badge rounded-pill" style="background:#dbeafe; color:#1e40af;">IFU/ml = LPs/ml / 1000</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROCEDURE SECTION ==================== -->
+  <section id="procedure" class="py-5" style="background:#ffffff;">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold" style="color:#1e40af;">Step-by-Step Calculation Procedure</h2>
+        <p class="text-muted">Click on each step to see the formula and explanation</p>
+      </div>
+
+      <div class="row g-4 mb-5">
+        <div class="col-md-6 col-lg-4">
+          <div class="step-card p-4" data-step="1">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="step-number">1</div>
+              <h6 class="mb-0 fw-bold">Record Raw OD</h6>
+            </div>
+            <p class="small text-muted mb-0">Record optical density values from the ELISA plate reader.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="step-card p-4" data-step="2">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="step-number">2</div>
+              <h6 class="mb-0 fw-bold">Calculate pg/ml</h6>
+            </div>
+            <p class="small text-muted mb-0">Use GainData software to convert OD to concentration in pg/ml.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="step-card p-4" data-step="3">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="step-number">3</div>
+              <h6 class="mb-0 fw-bold">Convert to ng/ml</h6>
+            </div>
+            <p class="small text-muted mb-0">Divide pg/ml by 1000 to get ng/ml.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="step-card p-4" data-step="4">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="step-number">4</div>
+              <h6 class="mb-0 fw-bold">Apply Dilution Factor</h6>
+            </div>
+            <p class="small text-muted mb-0">Multiply concentration by the dilution factor (10<sup>3</sup>).</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="step-card p-4" data-step="5">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="step-number">5</div>
+              <h6 class="mb-0 fw-bold">Calculate LPs/ml</h6>
+            </div>
+            <p class="small text-muted mb-0">LPs/ml = C (ng/ml) × 1.25 × 10<sup>7</sup></p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="step-card p-4" data-step="6">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="step-number">6</div>
+              <h6 class="mb-0 fw-bold">Calculate IFU/ml</h6>
+            </div>
+            <p class="small text-muted mb-0">IFU/ml = LPs/ml ÷ 1000</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Example + Solved Answer Box -->
+      <div class="mb-5">
+        <h5 class="fw-bold mb-3">Example Calculation</h5>
+        <div class="alert alert-primary d-flex align-items-center gap-3" role="alert">
+          <span class="badge rounded-pill" style="background:#dbeafe; color:#1e40af;">Example</span>
+          <div>
+            Sample concentration = <strong>70.52 pg/ml</strong> &nbsp;|&nbsp; Dilution Factor = <strong>10<sup>3</sup></strong>
+            <span class="badge rounded-pill ms-2"
+                  style="background:#e0e7ff; color:#4338ca;"
+                  data-bs-toggle="tooltip"
+                  data-bs-title="We will solve this example step by step below">
+              ?
+            </span>
+          </div>
+        </div>
+
+        <div class="answer-box p-4 mt-4">
+          <h6 class="fw-bold mb-3 text-success">
+            <span class="me-2">✅</span> Answer Box – Solved Example
+          </h6>
+          <div class="row">
+            <div class="col-md-6">
+              <p class="mb-2"><strong>Step 3:</strong> 70.52 pg/ml ÷ 1000 = <strong>7.052 × 10<sup>-2</sup> ng/ml</strong></p>
+              <p class="mb-2"><strong>Step 4:</strong> 7.052 × 10<sup>-2</sup> ng/ml × 10<sup>3</sup> = <strong>7.052 × 10<sup>1</sup> ng/ml</strong></p>
+              <p class="mb-2"><strong>Step 5:</strong> LPs/ml = 7.052 × 10<sup>1</sup> × 1.25 × 10<sup>7</sup> = <strong>8.815 × 10<sup>8</sup></strong></p>
+            </div>
+            <div class="col-md-6">
+              <p class="mb-2"><strong>Step 6:</strong> IFU/ml = 8.815 × 10<sup>8</sup> ÷ 1000</p>
+              <p class="mb-0 fs-5 fw-bold text-success">
+                Final Answer: <span class="badge bg-success fs-6">8.815 × 10<sup>5</sup> IFU/ml</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results table -->
+      <div id="results-table" class="table-container bg-white p-4 rounded-4 shadow-sm d-none">
+        <table class="table table-bordered table-hover align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>Step</th>
+              <th>Calculation</th>
+              <th>Formula</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody id="calculation-table-body">
+            <!-- Populated by JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SUMMARY MODAL ==================== -->
+  <div class="modal fade" id="summaryModal" tabindex="-1" aria-labelledby="summaryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header border-0">
+          <h5 class="modal-title fw-bold" id="summaryModalLabel">Lentiviral Vectors &amp; CAR T Cells</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-0">
+            Lentiviral vectors are safe gene delivery systems that carry the CAR (Chimeric Antigen Receptor) gene into T cells. 
+            The physical titer (IFU/ml) tells us how many infectious viral particles are present per milliliter. 
+            This number is critical for calculating the exact volume needed to transduce T cells and achieve the desired transduction efficiency in CAR T Cell manufacturing.
+          </p>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-primary rounded-pill px-4" data-bs-dismiss="modal">Understood</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="py-4">
+    <div class="container">
+      <div class="row align-items-center text-center text-lg-start">
+        <div class="col-lg-4 mb-3 mb-lg-0">
+          <h5 class="fw-bold mb-1" style="color:#bae6fd;">Viral Titer Calculator</h5>
+          <p class="small mb-0" style="opacity:0.85;">Educational tool for undergraduate students</p>
+        </div>
+        <div class="col-lg-4 mb-3 mb-lg-0">
+          <h6 class="fw-semibold mb-3" style="color:#bae6fd;">Quick Links</h6>
+          <ul class="list-unstyled mb-0 small">
+            <li class="mb-2"><a href="#procedure">Calculation Steps</a></li>
+            <li><a href="#" data-bs-toggle="modal" data-bs-target="#summaryModal">About CAR T &amp; LV</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <p class="small mb-0" style="opacity:0.75;">Built with Bootstrap 5 • 2025</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JavaScript Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+    [...tooltipTriggerList].map(el => new bootstrap.Tooltip(el));
+
+    const stepCards = document.querySelectorAll('.step-card');
+
+    stepCards.forEach(card => {
+      card.addEventListener('click', () => {
+        stepCards.forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+
+        const step = card.getAttribute('data-step');
+        const tableBody = document.getElementById('calculation-table-body');
+        tableBody.innerHTML = '';
+
+        let html = '';
+
+        if (step === '1') {
+          html = `
+            <tr>
+              <td><strong>Step 1</strong></td>
+              <td>Record raw OD results from ELISA plate reader</td>
+              <td>—</td>
+              <td>OD values recorded in the GainData software report</td>
+            </tr>`;
+        } 
+        else if (step === '2') {
+          html = `
+            <tr>
+              <td><strong>Step 2</strong></td>
+              <td>Calculate concentration in pg/ml using GainData software</td>
+              <td>—</td>
+              <td>pg/ml values from the software report</td>
+            </tr>`;
+        } 
+        else if (step === '3') {
+          html = `
+            <tr>
+              <td><strong>Step 3</strong></td>
+              <td>Convert pg/ml to ng/ml</td>
+              <td>Concentration (ng/ml) = pg/ml ÷ 1000</td>
+              <td>Result in ng/ml</td>
+            </tr>`;
+        } 
+        else if (step === '4') {
+          html = `
+            <tr>
+              <td><strong>Step 4</strong></td>
+              <td>Multiply by Dilution Factor</td>
+              <td>C (ng/ml) × 10<sup>3</sup></td>
+              <td>Final concentration in ng/ml</td>
+            </tr>`;
+        } 
+        else if (step === '5') {
+          html = `
+            <tr>
+              <td><strong>Step 5</strong></td>
+              <td>Calculate Lentiviral Particles (LPs/ml)</td>
+              <td>LPs/ml = C (ng/ml) × 1.25 × 10<sup>7</sup></td>
+              <td>Particles per milliliter</td>
+            </tr>`;
+        } 
+        else if (step === '6') {
+          html = `
+            <tr>
+              <td><strong>Step 6</strong></td>
+              <td>Calculate Virus Physical Titer (IFU/ml)</td>
+              <td>IFU/ml = LPs/ml ÷ 1000</td>
+              <td>Infectious Units per milliliter</td>
+            </tr>`;
+        }
+
+        tableBody.innerHTML = html;
+        document.getElementById('results-table').classList.remove('d-none');
+        document.getElementById('results-table').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+
+</body>
+</html>
